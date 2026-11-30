@@ -1,5 +1,8 @@
 export { EmailRule } from "./EmailRule";
+export { BooleanRule } from "./BooleanRule";
+export { DateRule } from "./DateRule";
 export { FiniteNumberRule } from "./FiniteNumberRule";
+export { IntegerRule } from "./IntegerRule";
 export { MaxLengthRule } from "./MaxLengthRule";
 export { MaxValueRule } from "./MaxValueRule";
 export { MinLengthRule } from "./MinLengthRule";

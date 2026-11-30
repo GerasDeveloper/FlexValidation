@@ -3,7 +3,10 @@ export { Validator } from "./core/Validator";
 
 export { RequiredRule } from "./rules/RequiredRule";
 export { EmailRule } from "./rules/EmailRule";
+export { BooleanRule } from "./rules/BooleanRule";
+export { DateRule } from "./rules/DateRule";
 export { FiniteNumberRule } from "./rules/FiniteNumberRule";
+export { IntegerRule } from "./rules/IntegerRule";
 export { MaxLengthRule } from "./rules/MaxLengthRule";
 export { MaxValueRule } from "./rules/MaxValueRule";
 export { MinLengthRule } from "./rules/MinLengthRule";
