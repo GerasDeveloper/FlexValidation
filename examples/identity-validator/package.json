@@ -1,0 +1,12 @@
+{
+  "name": "@flexvalidate/example-identity",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Validação de CPF e CNPJ em um fluxo de cadastro",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "flexvalidate": "1.0.0"
+  }
+}
