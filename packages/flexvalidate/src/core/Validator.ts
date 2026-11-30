@@ -17,14 +17,10 @@ export class Validator {
 
       const value: unknown = data[field];
 
-      const isEmpty =
-        value === undefined ||
-        value === null ||
-        (typeof value === "string" &&
-          value.trim().length === 0);
+      const isMissing = value === undefined || value === null;
 
       for (const rule of rules) {
-        if (isEmpty && rule.name !== "required") {
+        if (isMissing && rule.name !== "required") {
           continue;
         }
 

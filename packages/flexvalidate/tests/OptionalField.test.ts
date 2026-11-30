@@ -30,22 +30,24 @@ describe("Campos opcionais", () => {
     expect(result.valid).toBe(true);
   });
 
-  it("deve aceitar string vazia em campo opcional", () => {
+  it("deve validar string vazia em campo opcional", () => {
     const result = validator.validate(
       { email: "" },
       { email: [new EmailRule()] },
     );
 
-    expect(result.valid).toBe(true);
+    expect(result.valid).toBe(false);
+    expect(result.errors[0].rule).toBe("email");
   });
 
-  it("deve aceitar espaços em branco em campo opcional", () => {
+  it("deve validar espaços em branco em campo opcional", () => {
     const result = validator.validate(
       { email: "   " },
       { email: [new EmailRule()] },
     );
 
-    expect(result.valid).toBe(true);
+    expect(result.valid).toBe(false);
+    expect(result.errors[0].rule).toBe("email");
   });
 
   it("deve rejeitar campo obrigatório ausente", () => {
@@ -84,7 +86,7 @@ describe("Campos opcionais", () => {
     expect(result.errors[0].rule).toBe("min");
   });
 
-  it("deve ignorar regras comuns quando campo obrigatório está vazio", () => {
+  it("deve executar todas as regras quando string obrigatória está vazia", () => {
     const result = validator.validate(
       { email: "" },
       {
@@ -101,6 +103,25 @@ describe("Campos opcionais", () => {
         rule: "required",
         message: "Campo obrigatório",
       },
+      {
+        field: "email",
+        rule: "email",
+        message: "E-mail inválido",
+      },
     ]);
+  });
+
+  it("deve pular regras comuns quando o valor é undefined ou null", () => {
+    const missing = validator.validate(
+      { email: undefined },
+      { email: [new EmailRule()] },
+    );
+    const nullValue = validator.validate(
+      { email: null },
+      { email: [new EmailRule()] },
+    );
+
+    expect(missing.valid).toBe(true);
+    expect(nullValue.valid).toBe(true);
   });
 });
