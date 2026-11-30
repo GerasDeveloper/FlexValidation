@@ -1,18 +1,17 @@
 {
-  "name": "flexvalidate",
+  "name": "flexvalidate-workspace",
+  "private": true,
   "version": "1.0.0",
-  "description": "Biblioteca extensível de validação de dados",
-  "main": "./dist/index.js",
-  "types": "./dist/index.d.ts",
-  "files": [
-    "dist"
+  "description": "Workspace da biblioteca reutilizável FlexValidate e seus exemplos",
+  "workspaces": [
+    "packages/flexvalidate",
+    "examples/*"
   ],
   "scripts": {
-    "build": "tsc",
-    "test": "vitest run",
-    "test:watch": "vitest",
-    "typecheck": "tsc --noEmit",
-    "typecheck:tests": "tsc --project tsconfig.type-tests.json"
+    "build": "npm run build --workspace=flexvalidate",
+    "typecheck": "npm run typecheck --workspace=flexvalidate",
+    "typecheck:tests": "npm run typecheck:tests --workspace=flexvalidate",
+    "test": "npm run build && npm run test --workspaces --if-present"
   },
   "devDependencies": {
     "typescript": "^7.0.2",
