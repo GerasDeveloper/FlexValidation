@@ -1,4 +1,10 @@
 export { EmailRule } from "./EmailRule";
+export { FiniteNumberRule } from "./FiniteNumberRule";
+export { MaxLengthRule } from "./MaxLengthRule";
+export { MaxValueRule } from "./MaxValueRule";
 export { MinLengthRule } from "./MinLengthRule";
 export { MinValueRule } from "./MinValueRule";
+export { OneOfRule } from "./OneOfRule";
+export { PatternRule } from "./PatternRule";
 export { RequiredRule } from "./RequiredRule";
+export { UrlRule } from "./UrlRule";
