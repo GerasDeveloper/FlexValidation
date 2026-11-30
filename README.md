@@ -35,10 +35,12 @@ Além de `RequiredRule`, `EmailRule`, `MinLengthRule` e `MinValueRule`, a biblio
 - `MaxValueRule`: limita o valor numérico máximo.
 - `FiniteNumberRule`: aceita somente números finitos, sem coerção de strings.
 - `BooleanRule`: aceita somente valores booleanos reais (`true` ou `false`).
+- `ArrayLengthRule`: aplica limites mínimo e máximo à quantidade de itens de uma lista.
 - `DateRule`: aceita datas de calendário válidas no formato `YYYY-MM-DD`.
 - `IntegerRule`: aceita somente números inteiros seguros, sem coerção de strings.
 - `PatternRule`: valida uma string com uma expressão regular fornecida pelo consumidor.
 - `UrlRule`: valida URLs absolutas com protocolo HTTP ou HTTPS.
+- `UniqueItemsRule`: rejeita duplicatas em listas, usando igualdade de valores primitivos e identidade de objetos.
 - `OneOfRule`: limita o valor a uma lista permitida.
 
 Todas as regras podem receber uma mensagem personalizada quando aplicável. `PatternRule` aceita uma expressão regular, e `OneOfRule` recebe os valores permitidos.

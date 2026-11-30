@@ -1,4 +1,5 @@
 export { EmailRule } from "./EmailRule";
+export { ArrayLengthRule } from "./ArrayLengthRule";
 export { BooleanRule } from "./BooleanRule";
 export { DateRule } from "./DateRule";
 export { FiniteNumberRule } from "./FiniteNumberRule";
@@ -11,3 +12,4 @@ export { OneOfRule } from "./OneOfRule";
 export { PatternRule } from "./PatternRule";
 export { RequiredRule } from "./RequiredRule";
 export { UrlRule } from "./UrlRule";
+export { UniqueItemsRule } from "./UniqueItemsRule";
