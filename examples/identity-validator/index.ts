@@ -1,18 +1,20 @@
-const { Validator } = require("flexvalidate");
-const {
-  OneOfRule,
-  PatternRule,
-  RequiredRule,
-} = require("flexvalidate/rules");
-const { CnpjRule, CpfRule } = require("./domain-rules.js");
+import { Validator } from "flexvalidate";
+import type { ValidationResult, ValidationSchema } from "flexvalidate/contracts";
+import { OneOfRule, PatternRule, RequiredRule } from "flexvalidate/rules";
+import { CnpjRule, CpfRule } from "./domain-rules.js";
+
+interface Identity {
+  type: "cpf" | "cnpj";
+  document: string;
+}
 
 const validator = new Validator();
 
-function validateIdentity(identity) {
+function validateIdentity(identity: Identity): ValidationResult {
   const documentRule =
     identity.type === "cpf" ? new CpfRule() : new CnpjRule();
 
-  return validator.validate(identity, {
+  const schema: ValidationSchema<Identity> = {
     type: [new RequiredRule(), new OneOfRule(["cpf", "cnpj"])],
     document: [
       new RequiredRule("Informe o documento"),
@@ -22,13 +24,16 @@ function validateIdentity(identity) {
       ),
       documentRule,
     ],
-  });
+  };
+  return validator.validate(identity, schema);
 }
 
-for (const identity of [
+const identities: Identity[] = [
   { type: "cpf", document: "529.982.247-25" },
   { type: "cnpj", document: "12.ABC.345/01DE-35" },
   { type: "cpf", document: "529.982.247-26" },
-]) {
+];
+
+for (const identity of identities) {
   console.log(identity, validateIdentity(identity));
 }

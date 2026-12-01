@@ -1,19 +1,30 @@
-const assert = require("node:assert/strict");
-const { Validator } = require("flexvalidate");
-const {
+import { Validator } from "flexvalidate";
+import type { ValidationResult, ValidationSchema } from "flexvalidate/contracts";
+import {
   DateRule,
   EmailRule,
   IntegerRule,
   MaxValueRule,
   MinValueRule,
   RequiredRule,
-} = require("flexvalidate/rules");
-const { FutureCheckinRule, CheckoutAfterCheckinRule } = require("./domain-rules.js");
+} from "flexvalidate/rules";
+import { FutureCheckinRule, CheckoutAfterCheckinRule } from "./domain-rules.js";
+
+interface Reservation {
+  email: string;
+  guests: number;
+  checkin: string;
+  checkout: string;
+}
+
+function assert(condition: boolean, message: string): asserts condition {
+  if (!condition) throw new Error(message);
+}
 
 const validator = new Validator();
 
-function validateReservation(reservation, referenceDate) {
-  return validator.validate(reservation, {
+function validateReservation(reservation: Reservation, referenceDate: string): ValidationResult {
+  const schema: ValidationSchema<Reservation> = {
     email: [new RequiredRule(), new EmailRule()],
     guests: [
       new RequiredRule(),
@@ -27,7 +38,8 @@ function validateReservation(reservation, referenceDate) {
       new DateRule(),
       new CheckoutAfterCheckinRule(reservation.checkin),
     ],
-  });
+  };
+  return validator.validate(reservation, schema);
 }
 
 // Uma data fixa torna a demonstração reproduzível em qualquer dia.
@@ -45,13 +57,12 @@ const invalid = validateReservation(
   referenceDate,
 );
 
-assert.equal(valid.valid, true);
-assert.equal(invalid.valid, false);
-assert.deepEqual(invalid.errors.map(({ rule }) => rule), [
-  "max",
-  "futureCheckin",
-  "checkoutAfterCheckin",
-]);
+assert(valid.valid, "A reserva válida deveria passar");
+assert(!invalid.valid, "A reserva inválida deveria falhar");
+assert(
+  invalid.errors.map(({ rule }) => rule).join(",") === "max,futureCheckin,checkoutAfterCheckin",
+  "Erros inesperados",
+);
 
 console.log("Reserva válida:", valid);
 console.log("Reserva inválida:", invalid);

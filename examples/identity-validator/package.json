@@ -4,7 +4,9 @@
   "version": "1.0.0",
   "description": "Validação de CPF e CNPJ em um fluxo de cadastro",
   "scripts": {
-    "start": "node index.js"
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "start": "npm run build && node dist/index.js"
   },
   "dependencies": {
     "flexvalidate": "1.0.0"

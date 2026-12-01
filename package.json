@@ -9,7 +9,9 @@
   ],
   "scripts": {
     "build": "npm run build --workspace=flexvalidate",
-    "typecheck": "npm run typecheck --workspace=flexvalidate",
+    "build:examples": "npm run build --workspace=@flexvalidate/example-identity && npm run build --workspace=@flexvalidate/example-checkout && npm run build --workspace=@flexvalidate/example-clinic && npm run build --workspace=@flexvalidate/example-hotel",
+    "typecheck": "npm run typecheck --workspace=flexvalidate && npm run build --workspace=flexvalidate && npm run typecheck:examples",
+    "typecheck:examples": "npm run typecheck --workspace=@flexvalidate/example-identity && npm run typecheck --workspace=@flexvalidate/example-checkout && npm run typecheck --workspace=@flexvalidate/example-clinic && npm run typecheck --workspace=@flexvalidate/example-hotel",
     "typecheck:tests": "npm run typecheck:tests --workspace=flexvalidate",
     "test": "npm run build && npm run test --workspaces --if-present"
   },

@@ -1,10 +1,12 @@
-function normalizedDocument(value) {
+import type { ValidationRule } from "flexvalidate/contracts";
+
+function normalizedDocument(value: unknown): string {
   return typeof value === "string"
     ? value.toUpperCase().replace(/[./-]/g, "")
     : "";
 }
 
-function calculateCpfDigit(values, firstWeight) {
+function calculateCpfDigit(values: number[], firstWeight: number): number {
   const sum = values.reduce(
     (total, value, index) => total + Number(value) * (firstWeight - index),
     0,
@@ -13,24 +15,24 @@ function calculateCpfDigit(values, firstWeight) {
   return remainder < 2 ? 0 : 11 - remainder;
 }
 
-class CpfRule {
-  name = "cpf";
-  message = "CPF inválido";
+export class CpfRule implements ValidationRule {
+  readonly name = "cpf";
+  readonly message = "CPF inválido";
 
-  validate(value) {
+  validate(value: unknown): boolean {
     const digits = normalizedDocument(value);
     if (!/^\d{11}$/.test(digits) || /^([0-9])\1{10}$/.test(digits)) {
       return false;
     }
 
-    const values = [...digits];
+    const values = [...digits].map(Number);
     const firstDigit = calculateCpfDigit(values.slice(0, 9), 10);
     const secondDigit = calculateCpfDigit([...values.slice(0, 9), firstDigit], 11);
     return Number(values[9]) === firstDigit && Number(values[10]) === secondDigit;
   }
 }
 
-function calculateCnpjDigit(values) {
+function calculateCnpjDigit(values: number[]): number {
   let weight = 2;
   let sum = 0;
 
@@ -43,11 +45,11 @@ function calculateCnpjDigit(values) {
   return remainder < 2 ? 0 : 11 - remainder;
 }
 
-class CnpjRule {
-  name = "cnpj";
-  message = "CNPJ inválido";
+export class CnpjRule implements ValidationRule {
+  readonly name = "cnpj";
+  readonly message = "CNPJ inválido";
 
-  validate(value) {
+  validate(value: unknown): boolean {
     const cnpj = normalizedDocument(value);
     if (!/^[A-Z0-9]{12}\d{2}$/.test(cnpj) || /^([A-Z0-9])\1{13}$/.test(cnpj)) {
       return false;
@@ -63,4 +65,4 @@ class CnpjRule {
   }
 }
 
-module.exports = { CnpjRule, CpfRule };
+

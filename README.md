@@ -18,15 +18,17 @@ Use Node.js e npm. Na raiz do repositório:
 npm ci
 npm run build
 npm run typecheck
+npm run build:examples
 npm run typecheck:tests
 npm test
 ```
 
 `npm test` compila a biblioteca e executa os testes automatizados dos workspaces que têm um script `test`.
+`npm run typecheck` também verifica os quatro exemplos em modo estrito. `npm run build:examples` gera JavaScript executável nas pastas locais `dist` de cada exemplo.
 
 ## Exemplos de integração
 
-Após `npm ci` e `npm run build`, execute os exemplos a partir da raiz.
+Após `npm ci` e `npm run build`, execute os exemplos a partir da raiz. Os consumidores e as regras de domínio estão escritos em TypeScript; cada pacote define seu próprio `tsconfig.json` estrito e compila para JavaScript antes da execução.
 
 ```sh
 npm run start --workspace=@flexvalidate/example-identity
