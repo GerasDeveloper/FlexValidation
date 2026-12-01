@@ -1,0 +1,12 @@
+{
+  "name": "@flexvalidate/example-clinic",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Validação de pacientes e consultas",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "flexvalidate": "1.0.0"
+  }
+}
