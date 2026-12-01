@@ -89,6 +89,4 @@ Regras comuns são ignoradas somente quando o valor do campo é `null` ou `undef
 
 ## Empacotamento
 
-O pacote da biblioteca inclui apenas `dist`. `npm pack` executa o script `prepack`, que compila o TypeScript antes de montar o tarball. A pasta `dist` é gerada localmente e ignorada pelo Git; os fontes e manifests versionados permitem reconstruí-la.
-
-Os exemplos dependem do pacote `flexvalidate` como workspaces locais. Para uma instalação por registry, seria necessário publicar uma versão do pacote no npm. Também é possível instalar a partir de um repositório Git ou tarball, mas isso não publica o pacote no registry.
+O projeto é consumido como um pacote Node, como nos exemplos, e pode ser distribuído remotamente por meio de seu registro no npm registry.
