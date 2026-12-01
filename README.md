@@ -5,8 +5,10 @@ FlexValidate é uma biblioteca TypeScript reutilizável para validar objetos por
 ## Estrutura
 
 - `packages/flexvalidate`: pacote da biblioteca, fontes, testes e tipos.
-- `examples/signup-app`: consumidor para validação de cadastro.
-- `examples/catalog-app`: consumidor para validação de catálogo com uma regra própria.
+- `examples/identity-validator`: validação de CPF e CNPJ em um cadastro.
+- `examples/checkout`: validação de pedidos com `CepRule` e `StockRule`.
+- `examples/clinic-appointments`: validação de pacientes e consultas com `BrazilianPhoneRule` e `AppointmentAfterRule`.
+- `examples/hotel-reservation`: validação de reservas, datas e hóspedes com `FutureCheckinRule` e `CheckoutAfterCheckinRule`.
 
 ## Requisitos e comandos
 
@@ -20,12 +22,20 @@ npm run typecheck:tests
 npm test
 ```
 
-`npm test` compila a biblioteca e executa os testes automatizados da biblioteca e dos exemplos. Para executar um exemplo individual:
+`npm test` compila a biblioteca e executa os testes automatizados dos workspaces que têm um script `test`.
+
+## Exemplos de integração
+
+Após `npm ci` e `npm run build`, execute os exemplos a partir da raiz.
 
 ```sh
-npm run start --workspace=@flexvalidate/example-signup
-npm run start --workspace=@flexvalidate/example-catalog
+npm run start --workspace=@flexvalidate/example-identity
+npm run start --workspace=@flexvalidate/example-checkout
+npm run start --workspace=@flexvalidate/example-clinic
+npm run start --workspace=@flexvalidate/example-hotel
 ```
+
+Os três novos exemplos combinam regras nativas e regras de domínio e verificam o resultado de um cenário válido e de um inválido. O checkout usa um estoque em memória. A clínica verifica o formato do telefone e exige que a consulta seja posterior ao nascimento. O hotel usa uma data de referência fixa para demonstrar a validação de check-in futuro de forma reproduzível.
 
 ## Regras nativas
 

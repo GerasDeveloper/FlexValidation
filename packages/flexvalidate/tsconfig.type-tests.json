@@ -1,8 +1,14 @@
+
 {
   "extends": "./tsconfig.json",
   "compilerOptions": {
     "noEmit": true,
-    "rootDir": "."
+    "rootDir": ".",
+    "paths": {
+      "flexvalidate": ["./src/index.ts"],
+      "flexvalidate/rules": ["./src/rules/index.ts"],
+      "flexvalidate/contracts": ["./src/contracts/index.ts"]
+    }
   },
   "include": [
     "src/**/*.ts",
