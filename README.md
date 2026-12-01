@@ -24,20 +24,20 @@ npm test
 ```
 
 `npm test` compila a biblioteca e executa os testes automatizados dos workspaces que têm um script `test`.
-`npm run typecheck` também verifica os quatro exemplos em modo estrito. `npm run build:examples` gera JavaScript executável nas pastas locais `dist` de cada exemplo.
+`npm run typecheck` também verifica os quatro exemplos em modo estrito. `npm run build:examples` compila a biblioteca e gera os artefatos locais dos exemplos.
 
 ## Exemplos de integração
 
-Após `npm ci` e `npm run build`, execute os exemplos a partir da raiz. Os consumidores e as regras de domínio estão escritos em TypeScript; cada pacote define seu próprio `tsconfig.json` estrito e compila para JavaScript antes da execução.
+Após `npm ci` e `npm run build`, execute os exemplos a partir da raiz. Os consumidores e as regras de domínio estão escritos em TypeScript. O checkout usa React com Vite e inicia um servidor de desenvolvimento local; seus aliases apontam os imports de `flexvalidate` para o código-fonte do workspace durante o desenvolvimento.
 
 ```sh
 npm run start --workspace=@flexvalidate/example-identity
-npm run start --workspace=@flexvalidate/example-checkout
+npm run dev --workspace=@flexvalidate/example-checkout
 npm run start --workspace=@flexvalidate/example-clinic
 npm run start --workspace=@flexvalidate/example-hotel
 ```
 
-Os três novos exemplos combinam regras nativas e regras de domínio e verificam o resultado de um cenário válido e de um inválido. O checkout usa um estoque em memória. A clínica verifica o formato do telefone e exige que a consulta seja posterior ao nascimento. O hotel usa uma data de referência fixa para demonstrar a validação de check-in futuro de forma reproduzível.
+O checkout apresenta um formulário interativo e valida os dados do pedido com regras nativas e regras próprias de CEP e estoque. A clínica verifica o formato do telefone e exige que a consulta seja posterior ao nascimento. O hotel usa uma data de referência fixa para demonstrar a validação de check-in futuro de forma reproduzível.
 
 ## Regras nativas
 
